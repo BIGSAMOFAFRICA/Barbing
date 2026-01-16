@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Barber Studio - Book Your Haircut Before You Arrive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'barber-gold': '#D4AF37',
+                        'barber-dark': '#1a1a1a',
+                        'barber-charcoal': '#2d2d2d',
+                        'barber-light': '#f5f5f5'
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out',
+                        'fade-in': 'fadeIn 1.2s ease-out',
+                        'slide-up': 'slideUp 0.8s ease-out'
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': {
+                                opacity: '0',
+                                transform: 'translateY(30px)'
+                            },
+                            '100%': {
+                                opacity: '1',
+                                transform: 'translateY(0)'
+                            }
+                        },
+                        fadeIn: {
+                            '0%': {
+                                opacity: '0'
+                            },
+                            '100%': {
+                                opacity: '1'
+                            }
+                        },
+                        slideUp: {
+                            '0%': {
+                                opacity: '0',
+                                transform: 'translateY(50px)'
+                            },
+                            '100%': {
+                                opacity: '1',
+                                transform: 'translateY(0)'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Hero Animation Classes */
+        .hero-title {
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+        }
+        
+        .hero-subtitle {
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+        }
+        
+        .hero-cta {
+            opacity: 0;
+            animation: slideUp 0.8s ease-out 0.9s forwards;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Hero background image optimization */
+        .hero-bg {
+            background-attachment: fixed;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+        
+        /* Loading state for background image */
+        .hero-loading {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #000000 100%);
+        }
+    </style>
+</head>
+<body class="bg-barber-dark text-white font-sans">
+    <!-- Navigation -->
+    <nav class="bg-black/90 backdrop-blur-sm fixed w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold text-barber-gold">
+                    Elite Barber Studio
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-barber-gold transition-colors duration-300">Home</a>
+                    <a href="#services" class="hover:text-barber-gold transition-colors duration-300">Services</a>
+                    <a href="#how-it-works" class="hover:text-barber-gold transition-colors duration-300">How It Works</a>
+                    <a href="#booking" class="hover:text-barber-gold transition-colors duration-300">Book Now</a>
+                </div>
+                <button class="md:hidden text-barber-gold" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden bg-black/95 hidden">
+            <div class="px-4 py-4 space-y-4">
+                <a href="#home" class="block hover:text-barber-gold transition-colors duration-300" onclick="toggleMobileMenu()">Home</a>
+                <a href="#services" class="block hover:text-barber-gold transition-colors duration-300" onclick="toggleMobileMenu()">Services</a>
+                <a href="#how-it-works" class="block hover:text-barber-gold transition-colors duration-300" onclick="toggleMobileMenu()">How It Works</a>
+                <a href="#booking" class="block hover:text-barber-gold transition-colors duration-300" onclick="toggleMobileMenu()">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('/images/hero.jpg');">
+            <div class="absolute inset-0 bg-black/60"></div>
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="hero-title text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-white">
+                    Book Your Haircut
+                    <span class="text-barber-gold block">Before You Arrive</span>
+                </h1>
+                <p class="hero-subtitle text-xl md:text-2xl text-gray-200 mb-8 max-w-2xl mx-auto leading-relaxed">
+                    Skip the wait. Secure your time slot. Experience premium barbering at its finest.
+                </p>
+                <a href="#booking" class="hero-cta inline-block bg-barber-gold text-black px-8 py-4 rounded-lg text-lg font-semibold hover:bg-yellow-400 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+                    Book Appointment Now
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <i class="fas fa-chevron-down text-2xl opacity-70"></i>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-barber-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Services</h2>
+                <p class="text-gray-300 text-lg">Premium barbering services tailored to your style</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Haircut Service -->
+                <div class="bg-barber-charcoal rounded-lg p-8 hover:bg-black/60 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                    <div class="text-barber-gold text-4xl mb-6 text-center">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-center">Premium Haircut</h3>
+                    <div class="text-center mb-6">
+                        <span class="text-3xl font-bold text-barber-gold">$35</span>
+                        <span class="text-gray-300 block">45 minutes</span>
+                    </div>
+                    <ul class="text-gray-300 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-barber-gold mr-2"></i> Consultation & styling advice</li>
+                        <li class="flex items-center"><i class="fas fa-check text-barber-gold mr-2"></i> Precision cut & styling</li>
+                        <li class="flex items-center"><i class="fas fa-check text-barber-gold mr-2"></i> Hot towel finish</li>
+                    </ul>
+                    <button onclick="selectService('Premium Haircut', '$35', '45 minutes')" class="w-full bg-barber-gold text-black py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-colors duration-300">
+                        Select Service
+                    </button>
+                </div>
+
+                <!-- Beard Trim Service -->
+                <div class="bg-barber-charcoal rounded-lg p-8 hover:bg-black/60 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                    <div class="text-barber-gold text-4xl mb-6 text-center">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-center">Beard Trim & Shape</h3>
+                    <div class="text-center mb-6">
+                        <span class="text-3xl font-bold text-barber-gold">$25</span>
+                        <span class="text-gray-300 block">30 minutes</span>
+                    </div>
+                    <ul class="text-gray-300 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-barber-gold mr-2"></i> Beard shaping & trimming</li>
+                        <li class="flex items-center"><i class="fas fa-check text-barber-gold mr-2"></i> Mustache grooming</li>
+                        <li class="flex items-center"><i class="fas fa-check text-barber-gold mr-2"></i> Beard oil application</li>
+                    </ul>
+                    <button onclick="selectService('Beard Trim & Shape', '$25', '30 minutes')" class="w-full bg-barber-gold text-black py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-colors duration-300">
+                        Select Service
+                    </button>
+                </div>
+
+                <!-- Home Service -->
+                <div class="bg-barber-charcoal rounded-lg p-8 hover:bg-black/60 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                    <div class="text-barber-gold text-4xl mb-6 text-center">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-center">Home Service</h3>
+                    <div class="text-center mb-6">
+                        <span class="text-3xl font-bold text-barber-gold">$60</span>
+                        <span class="text-gray-300 block">60 minutes</span>
+                    </div>
+                    <ul class="text-gray-300 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-barber-gold mr-2"></i> At your location</li>
+                        <li class="flex items-center"><i class="fas fa-check text-barber-gold mr-2"></i> Full haircut service</li>
+                        <li class="flex items-center"><i class="fas fa-check text-barber-gold mr-2"></i> Professional equipment</li>
+                    </ul>
+                    <button onclick="selectService('Home Service', '$60', '60 minutes')" class="w-full bg-barber-gold text-black py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-colors duration-300">
+                        Select Service
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-barber-charcoal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">How It Works</h2>
+                <p class="text-gray-300 text-lg">Simple steps to secure your appointment</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="text-center p-8 bg-black/30 rounded-lg hover:bg-black/50 transition-all duration-300 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-barber-gold text-black w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">
+                        1
+                    </div>
+                    <div class="text-barber-gold text-5xl mb-6 mt-4">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Choose Your Service</h3>
+                    <p class="text-gray-300 leading-relaxed">Browse our premium services and select the one that fits your needs. From classic haircuts to beard trims and home services.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center p-8 bg-black/30 rounded-lg hover:bg-black/50 transition-all duration-300 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-barber-gold text-black w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">
+                        2
+                    </div>
+                    <div class="text-barber-gold text-5xl mb-6 mt-4">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Pick Your Time</h3>
+                    <p class="text-gray-300 leading-relaxed">Select your preferred date and time slot. Fill in your contact details so we can reach you for any updates.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center p-8 bg-black/30 rounded-lg hover:bg-black/50 transition-all duration-300 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-barber-gold text-black w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg">
+                        3
+                    </div>
+                    <div class="text-barber-gold text-5xl mb-6 mt-4">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Get Confirmation</h3>
+                    <p class="text-gray-300 leading-relaxed">Your booking request is sent via WhatsApp. We'll confirm your appointment and you're all set to arrive at your scheduled time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-20 bg-gradient-to-br from-barber-charcoal to-black">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Book Your Appointment</h2>
+                <p class="text-gray-300 text-lg">Select your service and preferred time</p>
+            </div>
+            
+            <div class="bg-barber-charcoal rounded-lg p-8 shadow-2xl">
+                <form id="bookingForm" class="space-y-6">
+                    <!-- Service Selection -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Select Service</label>
+                        <select id="serviceSelect" class="w-full bg-black/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:border-barber-gold focus:outline-none transition-colors duration-300" required>
+                            <option value="">Choose a service...</option>
+                            <option value="Premium Haircut - $35 - 45 minutes">Premium Haircut - $35 (45 min)</option>
+                            <option value="Beard Trim & Shape - $25 - 30 minutes">Beard Trim & Shape - $25 (30 min)</option>
+                            <option value="Home Service - $60 - 60 minutes">Home Service - $60 (60 min)</option>
+                        </select>
+                    </div>
+
+                    <!-- Date Selection -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Preferred Date</label>
+                        <input type="date" id="dateSelect" class="w-full bg-black/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:border-barber-gold focus:outline-none transition-colors duration-300" required>
+                    </div>
+
+                    <!-- Time Selection -->
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Preferred Time</label>
+                        <select id="timeSelect" class="w-full bg-black/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:border-barber-gold focus:outline-none transition-colors duration-300" required>
+                            <option value="">Choose a time...</option>
+                            <option value="9:00 AM">9:00 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="1:00 PM">1:00 PM</option>
+                            <option value="2:00 PM">2:00 PM</option>
+                            <option value="3:00 PM">3:00 PM</option>
+                            <option value="4:00 PM">4:00 PM</option>
+                            <option value="5:00 PM">5:00 PM</option>
+                            <option value="6:00 PM">6:00 PM</option>
+                        </select>
+                    </div>
+
+                    <!-- Customer Information -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Your Name</label>
+                            <input type="text" id="customerName" class="w-full bg-black/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:border-barber-gold focus:outline-none transition-colors duration-300" placeholder="Enter your name" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Phone Number</label>
+                            <input type="tel" id="customerPhone" class="w-full bg-black/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:border-barber-gold focus:outline-none transition-colors duration-300" placeholder="Enter your phone" required>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-barber-gold text-black py-4 rounded-lg text-lg font-semibold hover:bg-yellow-400 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+                        Book Appointment via WhatsApp
+                    </button>
+                </form>
+
+                <!-- Confirmation Message -->
+                <div id="confirmationMessage" class="hidden mt-6 p-4 bg-green-600/20 border border-green-500 rounded-lg text-center">
+                    <i class="fas fa-check-circle text-green-400 text-2xl mb-2"></i>
+                    <p class="text-green-400 font-semibold">Your booking request has been sent. We'll confirm shortly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Book Online Section -->
+    <section class="py-20 bg-barber-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Why Book Online?</h2>
+                <p class="text-gray-300 text-lg">Experience the convenience of modern barbering</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-barber-charcoal/50 rounded-lg hover:bg-barber-charcoal transition-all duration-300 transform hover:scale-105">
+                    <div class="text-barber-gold text-4xl mb-4">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">No Waiting Time</h3>
+                    <p class="text-gray-300">Walk in at your scheduled time. No more sitting around waiting for your turn. Your time is valuable.</p>
+                </div>
+                <div class="text-center p-6 bg-barber-charcoal/50 rounded-lg hover:bg-barber-charcoal transition-all duration-300 transform hover:scale-105">
+                    <div class="text-barber-gold text-4xl mb-4">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Guaranteed Time Slot</h3>
+                    <p class="text-gray-300">Your appointment is secured and confirmed. Plan your day with complete confidence.</p>
+                </div>
+                <div class="text-center p-6 bg-barber-charcoal/50 rounded-lg hover:bg-barber-charcoal transition-all duration-300 transform hover:scale-105">
+                    <div class="text-barber-gold text-4xl mb-4">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Ultimate Convenience</h3>
+                    <p class="text-gray-300">Book anytime, anywhere from your phone. Simple, fast, and completely hassle-free.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-barber-gold mb-4">Elite Barber Studio</h3>
+                    <p class="text-gray-300 mb-4">Premium barbering services with modern convenience. Book online and skip the wait.</p>
+                    <a href="https://wa.me/2348084131270" target="_blank" class="inline-flex items-center bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors duration-300">
+                        <i class="fab fa-whatsapp mr-2"></i>
+                        Contact via WhatsApp
+                    </a>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-barber-gold">Business Hours</h4>
+                    <div class="text-gray-300 space-y-2">
+                        <p class="flex justify-between">
+                            <span>Monday - Friday:</span>
+                            <span>9:00 AM - 7:00 PM</span>
+                        </p>
+                        <p class="flex justify-between">
+                            <span>Saturday:</span>
+                            <span>8:00 AM - 6:00 PM</span>
+                        </p>
+                        <p class="flex justify-between">
+                            <span>Sunday:</span>
+                            <span>10:00 AM - 4:00 PM</span>
+                        </p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-barber-gold">Location</h4>
+                    <div class="text-gray-300 space-y-2">
+                        <p class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-barber-gold mr-2 mt-1"></i>
+                            <span>123 Main Street<br>Downtown District<br>City, State 12345</span>
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-phone text-barber-gold mr-2"></i>
+                            <span class="text-barber-gold">(555) 123-4567</span>
+                        </p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-barber-gold">Quick Links</h4>
+                    <div class="text-gray-300 space-y-2">
+                        <a href="#home" class="block hover:text-barber-gold transition-colors duration-300">Home</a>
+                        <a href="#services" class="block hover:text-barber-gold transition-colors duration-300">Our Services</a>
+                        <a href="#booking" class="block hover:text-barber-gold transition-colors duration-300">Book Appointment</a>
+                        <a href="tel:+15551234567" class="block hover:text-barber-gold transition-colors duration-300">Call Us</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Elite Barber Studio. All rights reserved. | Designed for modern convenience.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
